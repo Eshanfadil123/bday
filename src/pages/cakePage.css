@@ -1,0 +1,42 @@
+.scroll-anime {
+  animation: scroll linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%, exit 0% cover 20%;
+}
+
+@keyframes scroll {
+  from {
+    opacity: 0;
+    scale: 0.4;
+
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.candle-fire {
+  opacity: 1;
+  transition: opacity 0.6s ease;
+  animation: flicker 1.2s infinite ease-in-out;
+  cursor: pointer;
+}
+
+.candle-fire:hover {
+  opacity: 0;
+}
+
+@keyframes flicker {
+  0% , 100% {
+    transform: scale(1.4);
+    filter: blur(0);
+  } 
+
+  50% {
+    transform: scale(1);
+    filter: blur(0.5px);
+  }
+  
+}

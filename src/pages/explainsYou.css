@@ -1,0 +1,89 @@
+
+
+.explains-button{
+  transition: all 2s ease;
+}
+
+.explains-button:hover {
+  transform: scale(1.1);
+
+}
+
+.slide-in {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+.slide-out {
+  animation: slideDown 0.6s ease-in forwards;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+.image {
+  filter: grayscale(100%) blur(1px);
+  transition: all 0.6s ease;
+  border-radius: 10px;
+}
+
+/* Hover handled by wrapper */
+.image-wrapper:hover .image {
+  filter: grayscale(0) blur(0);
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.image-wrapper {
+  position: absolute;
+  border: 5px solid white;
+  overflow: hidden;
+}
+
+/* Overlay */
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.image-wrapper:hover .image-overlay {
+  opacity: 1;
+}
+
+/* Text */
+.image-text {
+  color: #fff;
+  font-size: 12px;
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  padding: 10px;
+  transform: translateY(10px);
+  transition: transform 0.4s ease;
+}
+
+.image-wrapper:hover .image-text {
+  transform: translateY(0);
+}
